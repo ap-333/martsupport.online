@@ -7,3 +7,5 @@ export const alt = "MartSupport: independent, paid shopping assistance";
 export default function Image() {
   return renderOgImage();
 }
+
+export const dynamic = "force-static";

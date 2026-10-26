@@ -11,3 +11,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "/" ? 1 : path.startsWith("/privacy") || path === "/terms" || path === "/refund-policy" || path === "/advertising-policy" ? 0.3 : 0.7,
   }));
 }
+
+export const dynamic = "force-static";
