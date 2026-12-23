@@ -12,8 +12,8 @@ export const site = {
     "MartSupport is an independent, paid shopping-assistance service. Talk to a real person about product research, comparisons and everyday shopping decisions.",
 
   phone: {
-    display: "+1 (888) 450-3026",
-    href: "tel:+18884503026",
+    display: "+1 (888) 882-4330",
+    href: "tel:+18888824330",
   },
 
   address: {

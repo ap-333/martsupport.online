@@ -1,7 +1,7 @@
 import { pageMeta } from "@/lib/metadata";
 import { homeFaqs } from "@/config/content";
 import { site } from "@/config/site";
-import CallPopup from "@/components/CallPopup";
+import LazyCallPopup from "@/components/LazyCallPopup";
 import HeroSection from "@/components/HeroSection";
 import PainPointCards from "@/components/PainPointCards";
 import ServiceCategoryCards from "@/components/ServiceCategoryCards";
@@ -23,7 +23,7 @@ export const metadata = pageMeta(
 export default function HomePage() {
   return (
     <>
-      <CallPopup />
+      <LazyCallPopup />
       <HeroSection />
       <PainPointCards />
       <ServiceCategoryCards />

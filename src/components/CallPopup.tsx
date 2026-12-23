@@ -4,20 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { MessageCircle, Phone, X } from "lucide-react";
 import { site } from "@/config/site";
 import { startingPrice } from "@/config/plans";
-
-const DELAY_MS = 15_000;
-const STORAGE_KEY = "ms-call-popup-dismissed";
-
-function wasDismissed() {
-  try {
-    return window.sessionStorage.getItem(STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
+import { POPUP_STORAGE_KEY } from "./LazyCallPopup";
 
 /**
- * Call prompt shown once, 15 seconds after the page loads. Dismissible by button,
+ * Call prompt, opened as soon as it mounts (LazyCallPopup decides when). Dismissible by button,
  * backdrop or Escape, and not shown again this browser session. It is an honest
  * prompt: no countdowns, no scarcity, and the paid-service notice is in the dialog.
  */
@@ -30,7 +20,7 @@ export default function CallPopup() {
   const close = useCallback(() => {
     setOpen(false);
     try {
-      window.sessionStorage.setItem(STORAGE_KEY, "1");
+      window.sessionStorage.setItem(POPUP_STORAGE_KEY, "1");
     } catch {
       /* storage unavailable: popup simply may show again on next visit */
     }
@@ -38,12 +28,8 @@ export default function CallPopup() {
   }, []);
 
   useEffect(() => {
-    if (wasDismissed()) return;
-    const timer = window.setTimeout(() => {
-      returnFocus.current = document.activeElement;
-      setOpen(true);
-    }, DELAY_MS);
-    return () => window.clearTimeout(timer);
+    returnFocus.current = document.activeElement;
+    setOpen(true);
   }, []);
 
   useEffect(() => {
