@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 const CallPopup = dynamic(() => import("./CallPopup"), { ssr: false });
 
-const DELAY_MS = 15_000;
+const DELAY_MS = 18_000;
 export const POPUP_STORAGE_KEY = "ms-call-popup-dismissed";
 
 function wasDismissed() {
@@ -16,7 +16,7 @@ function wasDismissed() {
   }
 }
 
-/** Downloads the call popup only when it is due: 15 seconds in, and not already dismissed. */
+/** Downloads the call popup only when it is due: 18 seconds in, and not already dismissed. */
 export default function LazyCallPopup() {
   const [due, setDue] = useState(false);
 
