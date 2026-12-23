@@ -25,8 +25,12 @@ export const site = {
     display: "24681 Crisler St, Taylor, MI 48180-3347",
   },
 
-  // Google Ads / Google tag ID. Loaded in production builds only (see components/GoogleTag.tsx).
-  googleTagId: "AW-18505743415",
+  // Google tag and click-to-call conversions. Production builds only (see components/GoogleTag.tsx).
+  gtmId: "GTM-5GG4D89K",
+  callConversions: [
+    "AW-18607347891/xhIECJn7ptMdELOx1qhF", // CTC-MSO-999
+    "AW-18607347891/7rI1COKXqdMdELOx1qhF", // CTC-MSO-999 (1)
+  ],
 
   // Optional verified contact email. Leave empty until a real mailbox exists.
   email: "",
@@ -80,4 +84,4 @@ export const site = {
   ],
 } as const;
 
-export const lastUpdated = "October 27, 2026";
+export const lastUpdated = "December 24, 2026";

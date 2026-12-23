@@ -64,7 +64,7 @@ export default function Page() {
       <h2>5. Cookies, analytics and advertising measurement</h2>
       <p>
         We may use cookies and similar technologies to keep the site working, understand how visitors use it, and
-        measure the results of our advertising, such as whether a visit led to a call. We use the Google tag, which
+        measure the results of our advertising, such as whether a visit led to a tap on one of our call buttons. We use the Google tag, which
         sends information such as your IP address, device and browser details, and the pages you visit to Google so we
         can measure the performance of our Google Ads campaigns. Google handles that information under its own privacy
         policy, and you can manage ad personalization at{" "}
