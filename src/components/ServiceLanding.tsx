@@ -4,6 +4,8 @@ import PageHero from "./PageHero";
 import PricingDisclosure from "./PricingDisclosure";
 import FAQAccordion from "./FAQAccordion";
 import FinalCTA from "./FinalCTA";
+import JsonLd from "./JsonLd";
+import { site } from "@/config/site";
 
 export type ServiceLandingProps = {
   slug: string;
@@ -36,6 +38,28 @@ function List({ items, kind }: { items: string[]; kind: "yes" | "no" | "plain" }
 export default function ServiceLanding(p: ServiceLandingProps) {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              name: p.title,
+              description: p.intro,
+              url: `${site.url}/${p.slug}/`,
+              provider: { "@id": `${site.url}/#organization` },
+              areaServed: { "@type": "Country", name: "United States" },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+                { "@type": "ListItem", position: 2, name: p.title, item: `${site.url}/${p.slug}/` },
+              ],
+            },
+          ],
+        }}
+      />
       <PageHero title={p.title} intro={p.intro} location={`landing-${p.slug}`} image={p.image} />
 
       <section className="section">

@@ -8,7 +8,7 @@ import FinalCTA from "@/components/FinalCTA";
 import { commonCannot } from "@/components/ServiceLanding";
 
 export const metadata = pageMeta(
-  "Shopping Assistance Services: Research and Comparison",
+  "Shopping Assistance and Comparison Services",
   "Human-led shopping guidance: product research, comparisons, product finding and project shopping lists. Independent, paid service.",
   "/services",
 );

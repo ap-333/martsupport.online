@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 
 type Title = NonNullable<Metadata["title"]>;
 
-const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name}: independent, paid shopping assistance` };
+const ogImage = { url: "/og-image.png", width: 1200, height: 630, alt: `${site.name}: independent, paid shopping assistance` };
 
 /** Per-page metadata. Repeats siteName/locale because a page-level openGraph replaces the layout's. */
 export function pageMeta(title: Title, description: string, path: string): Metadata {
@@ -21,6 +21,6 @@ export function pageMeta(title: Title, description: string, path: string): Metad
       type: "website",
       images: [ogImage],
     },
-    twitter: { card: "summary_large_image", title: ogTitle, description, images: ["/twitter-image"] },
+    twitter: { card: "summary_large_image", title: ogTitle, description, images: [ogImage] },
   };
 }

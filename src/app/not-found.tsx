@@ -1,6 +1,8 @@
 import Link from "next/link";
 import PhoneCTA from "@/components/PhoneCTA";
 
+export const metadata = { title: "Page not found", robots: { index: false } };
+
 export default function NotFound() {
   return (
     <section className="section">

@@ -18,20 +18,20 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   formatDetection: { telephone: false },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/og-image.png"] },
   openGraph: {
     siteName: site.name,
     type: "website",
     locale: "en_US",
     title: `${site.name} | ${site.tagline}`,
     description: site.description,
+    images: ["/og-image.png"],
   },
 };
 
@@ -61,7 +61,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 name: site.name,
                 legalName: site.legalName,
                 url: site.url,
-                logo: `${site.url}/icon.svg`,
+                logo: `${site.url}/icon-512.png`,
+                image: `${site.url}/og-image.png`,
+                telephone: site.phone.href.replace("tel:", ""),
                 description: site.description,
                 areaServed: { "@type": "Country", name: "United States" },
                 address: {
